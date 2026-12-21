@@ -1,0 +1,265 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Results Demo</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+
+  background: #f3f3f3;
+
+  color: #444;
+
+}
+
+header {
+
+  background: #800000;
+
+  color: white;
+
+  padding: 22px;
+
+  font-size: 25px;
+
+  font-weight: bold;
+
+}
+
+.notice {
+
+  background: #fff0c2;
+
+  color: #754900;
+
+  padding: 12px;
+
+  text-align: center;
+
+  font-weight: bold;
+
+}
+
+.container {
+
+  max-width: 650px;
+
+  margin: 30px auto;
+
+  padding: 25px;
+
+  background: white;
+
+  border: 2px solid #65cbd0;
+
+  border-radius: 8px;
+
+}
+
+input {
+
+  width: 100%;
+
+  padding: 16px;
+
+  border: 1px solid #aaa;
+
+  border-radius: 6px;
+
+  font-size: 17px;
+
+  margin: 15px 0;
+
+}
+
+button {
+
+  width: 100%;
+
+  padding: 15px;
+
+  background: #3856bd;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 6px;
+
+  font-size: 18px;
+
+}
+
+#result {
+
+  display: none;
+
+  text-align: center;
+
+  margin-top: 25px;
+
+  padding: 20px;
+
+  border: 2px solid #65cbd0;
+
+}
+
+.error {
+
+  color: #b00020;
+
+  font-weight: bold;
+
+}
+
+.demo-label {
+
+  font-size: 20px;
+
+  color: #a00000;
+
+  font-weight: bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>Results</header>
+
+<div class="notice">
+
+DEMO WEBSITE — NOT OFFICIAL
+
+</div>
+
+<div class="container">
+
+<h2>Examination Results Demo</h2>
+
+<p>Enter your sample Index or NIC number</p>
+
+<input
+
+  type="text"
+
+  id="search"
+
+  placeholder="Index Number or NIC Number"
+
+  autocomplete="off"
+
+>
+
+<button onclick="searchResult()">Search</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const profiles = {
+
+  "DEMO-001": {
+
+    label: "Sample Profile A",
+
+    subjects: ["Sample Subject 1", "Sample Subject 2", "Sample Subject 3"]
+
+  },
+
+  "DEMO-002": {
+
+    label: "Sample Profile B",
+
+    subjects: ["Sample Subject 1", "Sample Subject 2", "Sample Subject 3"]
+
+  }
+
+};
+
+function searchResult() {
+
+  const input = document
+
+    .getElementById("search")
+
+    .value.trim().toUpperCase();
+
+  const result = document.getElementById("result");
+
+  result.style.display = "block";
+
+  if (!profiles[input]) {
+
+    result.innerHTML =
+
+      '<p class="error">No matching demo profile found.</p>' +
+
+      '<p>Use DEMO-001 or DEMO-002.</p>';
+
+    return;
+
+  }
+
+  const profile = profiles[input];
+
+  result.innerHTML = "";
+
+  const title = document.createElement("h2");
+
+  title.textContent = profile.label;
+
+  const warning = document.createElement("p");
+
+  warning.className = "demo-label";
+
+  warning.textContent = "DEMO — NOT OFFICIAL";
+
+  result.appendChild(title);
+
+  result.appendChild(warning);
+
+  profile.subjects.forEach(subject => {
+
+    const p = document.createElement("p");
+
+    p.textContent = subject + " — SAMPLE";
+
+    result.appendChild(p);
+
+  });
+
+  const footer = document.createElement("p");
+
+  footer.textContent = "Not a real examination result.";
+
+  result.appendChild(footer);
+
+}
+
+</script>
+
+</body>
+
+</html>
